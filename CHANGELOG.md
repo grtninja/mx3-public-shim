@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased - 2026-12-06
+
+- Mirror sync audit: this repository was audited file-by-file against its
+  private source lane. No code or documentation updates were pending for
+  this repository. Every source-lane change since the 2026-10-01 coherence pass
+  belongs to the private workstation surface (private port topology,
+  internal coordination, and the private control center) and stays private
+  under `docs/PUBLIC_BOUNDARIES.md`. **Repository scope added: 0% — audit
+  only, no new features, no behavior change.**
+
 ## Unreleased - 2026-10-01
 
 - Public coherence pass: the shipped frontend, docs, and examples now describe
