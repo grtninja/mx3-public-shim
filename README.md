@@ -6,6 +6,14 @@ routing over a provider chain — direct MX3 runtime on Linux, your own
 LM Studio, or a deterministic CPU reference — with a visible status page for
 the provider chain and device state.
 
+## Pick a first run
+
+| If you want to… | Start here |
+| --- | --- |
+| Check the interface without accelerator hardware | Run the [Python quick start](#python-quick-start) and confirm the active provider on the status page. The CPU reference is deterministic test data, not a hardware result. |
+| Try real MX3 embeddings | Use Linux, the official MemryX Python runtime, and a compiled embedding DFP. Check device and provider status before interpreting results. |
+| Connect LM Studio | Use the [LM Studio integration](#lm-studio-integration). The shim forwards chat; it does not load the language model. |
+
 ![MX3 Public Shim app screenshot](docs/images/nexus-control-center-reference.png)
 
 ## Hardware requirement
