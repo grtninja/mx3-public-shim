@@ -81,7 +81,10 @@ observations. It checks fresh pre/post status, consistent worker identity and
 device, model hash, registration eligibility, advancing completed count,
 explicit native non-fallback completion, exact expected output ports and
 lengths, finite flags, and matching digest strings in the submission and
-independently fetched receipt.
+independently fetched receipt. Aggregate element counts must equal the sum of
+all port lengths. A single-port aggregate digest must equal its port digest;
+multiport aggregate digests must be explicitly null, with all individual port
+digests matched.
 
 The metadata helper does not send any network requests or guess the endpoint
 or execution label. A separate adapter must map the deployed service's actual

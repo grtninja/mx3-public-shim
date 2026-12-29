@@ -120,6 +120,8 @@ def verify_registry_evidence(
         raise ValueError("expected port contract is invalid")
     port_hashes = {}
     for row in (job, receipt):
+        if type(row.get("output_count")) is not int or row["output_count"] != sum(wanted.values()):
+            raise ValueError("registry aggregate element count mismatch")
         outputs = row.get("outputs")
         if not isinstance(outputs, list) or len(outputs) != len(wanted):
             raise ValueError("registry output count mismatch")
@@ -142,8 +144,12 @@ def verify_registry_evidence(
         if port_hashes and observed != port_hashes:
             raise ValueError("registry output hashes disagree with fetched receipt")
         port_hashes = observed
-    if _digest(job.get("output_sha256")) != _digest(receipt.get("output_sha256")):
-        raise ValueError("registry aggregate hashes disagree")
+    # Single-port aggregate is that port's hash. A multiport aggregate has
+    # no declared byte-concatenation codec; require explicit null from both.
+    expected_aggregate = next(iter(port_hashes.values())) if len(port_hashes) == 1 else None
+    for row in (job, receipt):
+        if "output_sha256" not in row or row["output_sha256"] != expected_aggregate:
+            raise ValueError("registry aggregate hash does not match the port contract")
     return {
         "receipt_id": job["receipt_id"],
         "worker_pid": pid,
