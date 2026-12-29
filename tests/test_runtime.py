@@ -52,3 +52,19 @@ def test_runtime_falls_through_unreachable_openai_compat_to_cpu_reference():
     assert len(vectors) == 1
     assert len(vectors[0]) == 12
     assert reply.startswith("cpu-reference:")
+
+
+def test_visible_linux_runtime_without_adapter_is_not_available(monkeypatch, tmp_path):
+    import sys
+    from types import ModuleType
+
+    runtime_module = ModuleType("memryx")
+    runtime_module.SyncAccl = type("SyncAccl", (), {})
+    monkeypatch.setitem(sys.modules, "memryx", runtime_module)
+    monkeypatch.setattr("platform.system", lambda: "Linux")
+    dfp = tmp_path / "protocol-fixture.dfp"
+    dfp.write_bytes(b"not a hardware model")
+    runtime = LocalRuntime(Settings(mx3_embed_dfp=str(dfp), openai_base_url=None))
+    linux = next(row for row in runtime.provider_statuses() if row.name == "mx3_linux")
+    assert linux.metadata["runtime_visible"] is True
+    assert linux.available is False

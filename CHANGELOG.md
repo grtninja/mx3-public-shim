@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Add opt-in typed MX3 tensor-job client and strict receipt verification.
+- Separate Linux runtime visibility from implemented inference availability.
+
 ## Unreleased - 2026-12-06
 
 - Mirror sync audit: this repository was audited file-by-file against its
