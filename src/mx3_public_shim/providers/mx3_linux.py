@@ -72,11 +72,11 @@ class MX3LinuxProvider(BaseProvider):
             )
         return ProviderStatus(
             name=self.name,
-            available=True,
+            available=False,
             supports_chat=False,
             supports_embeddings=True,
             detail="linux-runtime-visible-model-specific-tensor-adapter-still-required",
-            metadata={**metadata, "runtime_class": SyncAccl.__name__},
+            metadata={**metadata, "runtime_class": SyncAccl.__name__, "runtime_visible": True},
         )
 
     def embed(self, texts: list[str], model: str | None = None) -> list[list[float]]:

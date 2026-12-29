@@ -48,3 +48,8 @@ This document is the file map for the public MX3 app repository.
 ## Reference docs
 
 - `docs/MEMPALACE_CORRELATION.md`
+
+- `src/mx3_public_shim/native_jobs.py`: standalone typed job client and receipt validation; no default worker endpoint.
+- `docs/NATIVE_JOBS.md`: portable worker contract and evidence boundaries.
+
+- "src/mx3_public_shim/registry_evidence.py": metadata-only registry receipt cross-check.

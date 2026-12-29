@@ -11,18 +11,18 @@ the provider chain and device state.
 | If you want to… | Start here |
 | --- | --- |
 | Check the interface without accelerator hardware | Run the [Python quick start](#python-quick-start) and confirm the active provider on the status page. The CPU reference is deterministic test data, not a hardware result. |
-| Try real MX3 embeddings | Use Linux, the official MemryX Python runtime, and a compiled embedding DFP. Check device and provider status before interpreting results. |
+| Try a native MX3 tensor job | Use a compatible native worker with a compiled DFP and the [typed native-job client](docs/NATIVE_JOBS.md). Check real output and device telemetry; the direct Linux embedding adapter is not implemented. |
 | Connect LM Studio | Use the [LM Studio integration](#lm-studio-integration). The shim forwards chat; it does not load the language model. |
 
 ![MX3 Public Shim app screenshot](docs/images/nexus-control-center-reference.png)
 
 ## Hardware requirement
 
-The physical-hardware path uses a supported MemryX AI Accelerator on Linux
+The direct Python runtime visibility path uses a supported MemryX AI Accelerator on Linux
 with the official MemryX Python runtime and a compiled embedding DFP.
 Development and interface tests use the explicitly labeled CPU reference with
 synthetic provenance. Real-device acceptance uses current physical-device
-evidence.
+evidence. Native Windows C++ workers can be used via the explicit [typed native-job client](docs/NATIVE_JOBS.md) if they serve its contract; no worker is bundled.
 
 ## Product capabilities
 
@@ -36,6 +36,7 @@ evidence.
 5. Supports local embedding and reranking examples for memory and retrieval
    applications.
 6. LM model loading belongs to LM Studio, not this app.
+7. Validates explicitly routed native tensor-job receipts with no CPU fallback.
 
 ## Runtime roles
 
@@ -74,8 +75,7 @@ A current TPK value requires admitted execution and energy evidence. This status
 4. Use LM Studio directly at `http://127.0.0.1:1234/v1` for model loading
    and inference; `POST /v1/chat/completions` on this backend forwards
    there by default.
-5. With MX3 hardware on Linux, set `MX3_PUBLIC_SHIM_EMBED_DFP` to your
-   compiled embedding DFP and install the official MemryX Python runtime.
+5. For native tensor jobs, see [the typed client contract](docs/NATIVE_JOBS.md). The Linux direct embedding adapter remains unimplemented.
 
 More detail:
 
